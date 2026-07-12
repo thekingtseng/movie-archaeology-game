@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朕的尋寶迷城｜電影考古解密</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0a1626;
+    --navy:#0f2038;
+    --navy-light:#1c3a5e;
+    --gold:#cda349;
+    --gold-light:#f0d98c;
+    --gold-dim:#8a7031;
+    --seal-red:#9c2b26;
+    --seal-red-dark:#6e1a17;
+    --parchment:#f3e8cd;
+    --parchment-dark:#e4d3a9;
+    --ink:#241a10;
+    --jade:#3d6357;
+    --pink:#c96a83;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 10%, rgba(205,163,73,0.08), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(205,163,73,0.06), transparent 45%),
+      linear-gradient(180deg, var(--navy-deep), var(--navy) 40%, var(--navy-deep));
+    color:var(--parchment);
+    font-family:'Noto Sans TC', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .brush{font-family:'Ma Shan Zheng', cursive;}
+  .serif{font-family:'Noto Serif TC', serif;}
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(205,163,73,0.025) 0 2px, transparent 2px 120px),
+      repeating-linear-gradient(25deg, rgba(205,163,73,0.02) 0 2px, transparent 2px 140px);
+    pointer-events:none;
+    z-index:0;
+  }
+  .hidden{display:none !important;}
+
+  /* ================= CHARACTER SELECT ================= */
+  .char-select{
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:2.5rem 1.3rem; position:relative; z-index:1;
+    text-align:center;
+  }
+  .char-select .brand-seal{
+    width:56px; height:56px; border-radius:10px;
+    background:var(--seal-red); border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Ma Shan Zheng', cursive; color:var(--gold-light); font-size:1.9rem;
+    margin:0 auto 1rem; box-shadow:0 0 18px rgba(156,43,38,0.6);
+  }
+  .char-select h1{
+    font-size:clamp(2rem,6vw,3.2rem); color:var(--gold-light); margin:.2rem 0 .5rem;
+    text-shadow:0 0 30px rgba(205,163,73,.25);
+  }
+  .char-select .lead{color:var(--parchment-dark); max-width:520px; margin:0 auto 2.2rem; line-height:1.85; font-size:.95rem;}
+  .char-cards{display:flex; gap:1.3rem; flex-wrap:wrap; justify-content:center; max-width:760px;}
+  .name-input-wrap{max-width:340px; margin:0 auto 1.6rem; text-align:left;}
+  .name-input-wrap label{display:block; font-size:.75rem; color:var(--gold-light); letter-spacing:.05em; margin-bottom:.4rem;}
+  .name-input-wrap input{
+    width:100%; padding:.7rem .9rem; border-radius:8px; border:1.5px solid var(--gold-dim);
+    background:rgba(243,232,205,0.95); color:var(--ink); font-size:1rem; font-family:'Noto Sans TC', sans-serif;
+  }
+  .name-input-wrap input:focus{outline:2px solid var(--gold); outline-offset:1px;}
+  .name-warn{color:var(--seal-red); font-size:.8rem; margin-top:1rem; font-weight:700;}
+  .char-card{
+    width:280px; border:1.5px solid var(--gold-dim); border-radius:16px;
+    padding:1.8rem 1.4rem; cursor:pointer;
+    background:linear-gradient(160deg, rgba(228,211,169,0.06), rgba(228,211,169,0.015));
+    transition:all .25s ease; text-align:left;
+  }
+  .char-card:hover{transform:translateY(-6px); border-color:var(--gold); box-shadow:0 16px 32px rgba(0,0,0,.4);}
+  .char-card .cc-avatar{
+    width:64px; height:64px; border-radius:50%; margin-bottom:.9rem;
+    display:flex; align-items:center; justify-content:center; font-size:2rem;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold-dim));
+  }
+  .char-card.pink .cc-avatar{background:radial-gradient(circle at 35% 30%, #f3c9d4, var(--pink));}
+  .char-card .cc-name{font-family:'Noto Serif TC',serif; font-weight:900; font-size:1.35rem; color:var(--gold-light); margin-bottom:.3rem;}
+  .char-card .cc-tag{
+    display:inline-block; font-size:.68rem; letter-spacing:.1em; color:var(--seal-red-dark);
+    background:rgba(156,43,38,0.09); border:1px solid var(--seal-red-dark);
+    padding:.15rem .55rem; border-radius:999px; margin-bottom:.7rem;
+  }
+  .char-card .cc-desc{font-size:.85rem; color:var(--parchment-dark); line-height:1.8; margin-bottom:.9rem;}
+  .char-card .cc-cta{
+    font-size:.82rem; font-weight:700; color:var(--gold); display:flex; align-items:center; gap:.3rem;
+  }
+
+  /* ================= HEADER / KEY RACK ================= */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:linear-gradient(180deg, rgba(10,22,38,0.97), rgba(10,22,38,0.9));
+    border-bottom:1px solid var(--gold-dim);
+    backdrop-filter:blur(6px);
+    padding:.7rem 1.2rem;
+  }
+  .header-inner{
+    max-width:900px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1rem; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:.6rem;}
+  .brand-seal-sm{
+    width:36px; height:36px; border-radius:6px; background:var(--seal-red); border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Ma Shan Zheng', cursive; color:var(--gold-light); font-size:1.2rem;
+    box-shadow:0 0 12px rgba(156,43,38,0.6); flex-shrink:0;
+  }
+  .brand-text{line-height:1.15;}
+  .brand-text .t1{font-size:1rem; font-weight:700; color:var(--gold-light); font-family:'Noto Serif TC',serif;}
+  .brand-text .t2{font-size:.65rem; color:var(--parchment-dark); letter-spacing:.12em; display:flex; align-items:center; gap:.35rem;}
+  .switch-char{
+    background:none; border:1px solid var(--gold-dim); color:var(--gold-light);
+    border-radius:999px; font-size:.65rem; padding:.1rem .55rem; cursor:pointer;
+  }
+  .keyrack{display:flex; align-items:center; gap:.5rem;}
+  .keyrack-slots{display:flex; gap:4px;}
+  .key-slot{width:19px; height:19px; opacity:.28; transition:all .4s ease; filter:grayscale(1);}
+  .key-slot.filled{opacity:1; filter:none; transform:scale(1.08);}
+  .key-slot svg{width:100%; height:100%; display:block;}
+  .keyrack-label{font-size:.72rem; color:var(--gold-light); white-space:nowrap; font-weight:500;}
+  .keyrack-label b{color:#fff; font-size:.85rem;}
+
+  /* ================= HERO ================= */
+  .hero{position:relative; z-index:1; max-width:900px; margin:0 auto; padding:2rem 1.4rem 1.2rem; text-align:center;}
+  .hero .who{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:rgba(205,163,73,0.08); border:1px solid var(--gold-dim); border-radius:999px;
+    padding:.35rem .9rem .35rem .4rem; margin-bottom:1rem; font-size:.8rem;
+  }
+  .hero .who .av{width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.9rem;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold-dim));}
+  .hero h1{font-size:clamp(1.9rem, 5vw, 2.9rem); margin:0 0 .5rem; color:var(--gold-light); text-shadow:0 0 30px rgba(205,163,73,.22);}
+  .hero p.sub{max-width:560px; margin:0 auto 1.2rem; color:var(--parchment-dark); line-height:1.85; font-size:.9rem;}
+  .hero-progress{max-width:380px; margin:0 auto;}
+  .hero-progress .bar-track{height:9px; border-radius:999px; background:rgba(255,255,255,0.08); border:1px solid var(--gold-dim); overflow:hidden;}
+  .hero-progress .bar-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--seal-red), var(--gold)); transition:width .6s cubic-bezier(.4,1.4,.6,1); border-radius:999px;}
+  .hero-progress .bar-text{margin-top:.45rem; font-size:.75rem; color:var(--gold-light);}
+
+  /* ================= DOT NAVIGATOR ================= */
+  .navigator{
+    max-width:900px; margin:0 auto; padding:0 1.4rem 1rem;
+    display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center;
+  }
+  .dot{
+    width:32px; height:32px; border-radius:8px;
+    border:1.5px solid var(--gold-dim); background:rgba(228,211,169,0.04);
+    color:var(--parchment-dark); font-size:.75rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    font-family:'Noto Serif TC',serif; transition:all .2s ease; position:relative;
+  }
+  .dot:hover{border-color:var(--gold);}
+  .dot.current{border-color:var(--gold); background:rgba(205,163,73,0.22); color:var(--gold-light); transform:scale(1.08);}
+  .dot.done{border-color:var(--jade); background:rgba(61,99,87,0.25); color:var(--jade);}
+  .dot.done::after{content:"✓"; position:absolute; top:-5px; right:-5px; font-size:.6rem; background:var(--jade); color:#fff; width:14px; height:14px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+
+  /* ================= TASK STAGE (single question) ================= */
+  .stage-wrap{max-width:640px; margin:0 auto; padding:0 1.3rem 1.5rem; position:relative; z-index:1;}
+  .task-card{
+    background:linear-gradient(160deg, var(--parchment), var(--parchment-dark));
+    color:var(--ink); border:3px solid var(--gold); border-radius:14px;
+    padding:1.6rem 1.4rem; box-shadow:0 16px 40px rgba(0,0,0,.35);
+  }
+  .task-eyebrow{font-size:.72rem; letter-spacing:.18em; color:var(--seal-red-dark); font-weight:700; margin-bottom:.35rem; display:flex; justify-content:space-between; align-items:center;}
+  .task-card h3{font-family:'Noto Serif TC',serif; margin:0 0 .7rem; font-size:1.25rem; color:var(--ink);}
+  .task-card .clue{
+    background:rgba(36,26,16,0.06); border-left:4px solid var(--seal-red);
+    padding:.75rem .9rem; border-radius:4px; font-size:.9rem; line-height:1.8; margin-bottom:1.1rem;
+  }
+  .task-hint-row{display:flex; justify-content:flex-end; margin-bottom:.7rem;}
+  .btn-hint{background:none; border:1.5px solid var(--gold-dim); color:var(--ink); border-radius:8px; padding:.4rem .85rem; cursor:pointer; font-size:.78rem;}
+  .hint-text{font-size:.82rem; color:var(--gold-dim); margin-bottom:.8rem; font-weight:600;}
+
+  .options-list{display:flex; flex-direction:column; gap:.55rem; margin-bottom:.5rem;}
+  .opt-block{border:1.5px solid var(--gold-dim); border-radius:10px; overflow:hidden; background:#fffaf0;}
+  .opt-block.correct-solved{border-color:var(--jade);}
+  .opt-block.wrong-tried{border-color:var(--seal-red-dark); opacity:.85;}
+  .opt-header{
+    width:100%; display:flex; align-items:center; gap:.65rem;
+    background:none; border:none; padding:.65rem .8rem; cursor:pointer; text-align:left;
+    font-family:'Noto Sans TC', sans-serif; font-size:.92rem; color:var(--ink);
+  }
+  .opt-header:hover{background:#fff3df;}
+  .opt-tag{
+    flex-shrink:0; width:25px; height:25px; border-radius:50%; background:var(--navy); color:var(--gold-light);
+    display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; font-family:'Noto Serif TC',serif;
+  }
+  .opt-block.correct-solved .opt-tag{background:var(--jade);}
+  .opt-block.wrong-tried .opt-tag{background:var(--seal-red-dark);}
+  .opt-name{flex:1;}
+  .opt-flag{font-size:.7rem; font-weight:700;}
+  .opt-flag.f-correct{color:var(--jade);}
+  .opt-flag.f-wrong{color:var(--seal-red-dark);}
+  .opt-chevron{flex-shrink:0; font-size:.7rem; color:var(--gold-dim); transition:transform .2s;}
+  .opt-block.open .opt-chevron{transform:rotate(180deg);}
+
+  .opt-detail{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .opt-block.open .opt-detail{max-height:600px;}
+  .opt-detail-inner{padding:0 .8rem .85rem; font-size:.83rem; line-height:1.7;}
+  .opt-meta{color:var(--seal-red-dark); font-weight:700; font-size:.74rem; margin-bottom:.35rem;}
+  .opt-feature{color:var(--ink); margin-bottom:.6rem;}
+  .opt-bonus{background:rgba(61,99,87,0.09); border-left:3px solid var(--jade); border-radius:4px; padding:.55rem .7rem; margin-bottom:.6rem;}
+  .opt-bonus .b-label{font-size:.7rem; font-weight:700; color:var(--jade); margin-bottom:.15rem;}
+  .opt-bonus .b-val{font-size:.8rem; color:var(--ink); margin-bottom:.4rem;}
+  .opt-bonus .b-val:last-child{margin-bottom:0;}
+  .btn-confirm{
+    background:var(--seal-red); color:#fff8ea; border:none; border-radius:7px;
+    padding:.5rem .9rem; font-weight:700; cursor:pointer; font-size:.8rem;
+  }
+  .btn-confirm:hover{background:var(--seal-red-dark);}
+  .btn-confirm:disabled{opacity:.4; cursor:default;}
+
+  .feedback{margin-top:.4rem; font-size:.86rem; font-weight:700; min-height:1.3em;}
+  .feedback.ok{color:var(--jade);}
+  .feedback.bad{color:var(--seal-red);}
+  .shake{animation:shakeAnim .4s;}
+  @keyframes shakeAnim{
+    0%,100%{transform:translateX(0);} 20%{transform:translateX(-7px);} 40%{transform:translateX(7px);}
+    60%{transform:translateX(-4px);} 80%{transform:translateX(4px);}
+  }
+
+  .stage-nav{display:flex; justify-content:space-between; gap:.7rem; margin-top:1rem;}
+  .nav-btn{
+    flex:1; background:none; border:1.5px solid var(--gold-dim); color:var(--gold-light);
+    border-radius:999px; padding:.65rem 1rem; cursor:pointer; font-size:.85rem; font-weight:700;
+  }
+  .nav-btn:hover:not(:disabled){border-color:var(--gold); background:rgba(205,163,73,0.08);}
+  .nav-btn:disabled{opacity:.3; cursor:default;}
+
+  /* ================= VAULT ================= */
+  .vault{max-width:640px; margin:1.4rem auto 3.5rem; padding:0 1.3rem; text-align:center; position:relative; z-index:1;}
+  .vault-box{
+    border:1px solid var(--gold-dim); border-radius:16px; padding:2rem 1.4rem;
+    background:radial-gradient(circle at 50% 0%, rgba(205,163,73,0.08), transparent 70%);
+  }
+  .vault-icon{font-size:2.4rem; margin-bottom:.5rem; display:block;}
+  .vault-box h2{font-family:'Noto Serif TC',serif; color:var(--gold-light); margin:.2rem 0 .5rem; font-size:1.3rem;}
+  .vault-box p{color:var(--parchment-dark); font-size:.85rem; line-height:1.8; max-width:460px; margin:0 auto 1.1rem;}
+  .btn-open{
+    background:linear-gradient(120deg, var(--gold), var(--gold-dim)); color:var(--ink); border:none; border-radius:999px;
+    font-weight:700; font-size:.92rem; padding:.8rem 2.2rem; cursor:pointer; letter-spacing:.05em;
+    opacity:.35; pointer-events:none; transition:opacity .4s, transform .2s;
+  }
+  .btn-open.ready{opacity:1; pointer-events:auto; box-shadow:0 0 24px rgba(205,163,73,.5); animation:pulseGlow 2.2s ease-in-out infinite;}
+  .btn-open.ready:hover{transform:translateY(-2px);}
+  @keyframes pulseGlow{0%,100%{box-shadow:0 0 14px rgba(205,163,73,.35);} 50%{box-shadow:0 0 30px rgba(205,163,73,.7);}}
+
+  footer.page-footer{text-align:center; padding:1.3rem; color:var(--gold-dim); font-size:.7rem; letter-spacing:.1em;}
+
+  /* ================= CERT OVERLAY ================= */
+  .overlay{position:fixed; inset:0; background:rgba(5,10,18,0.82); display:none; align-items:center; justify-content:center; z-index:200; padding:1.2rem; backdrop-filter:blur(3px);}
+  .overlay.show{display:flex;}
+  .modal{
+    background:linear-gradient(160deg, var(--parchment), var(--parchment-dark)); color:var(--ink);
+    max-width:520px; width:100%; border-radius:12px; border:3px solid var(--gold); padding:1.8rem 1.6rem;
+    position:relative; box-shadow:0 20px 60px rgba(0,0,0,.6);
+    transform:scale(.9) translateY(20px); opacity:0; animation:modalIn .35s ease forwards;
+    max-height:88vh; overflow-y:auto;
+  }
+  @keyframes modalIn{to{transform:scale(1) translateY(0); opacity:1;}}
+  .modal-close{position:absolute; top:.7rem; right:.9rem; background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--seal-red-dark); line-height:1;}
+  .cert{max-width:600px; text-align:center; border-color:var(--gold);}
+  .cert-seal{
+    width:96px; height:96px; margin:0 auto 1rem; border-radius:50%; border:4px solid var(--seal-red);
+    display:flex; align-items:center; justify-content:center; font-family:'Ma Shan Zheng', cursive; font-size:2.5rem; color:var(--seal-red);
+    box-shadow:0 0 0 4px rgba(156,43,38,.15); transform:scale(0) rotate(-30deg);
+    animation:certSeal .6s .1s cubic-bezier(.2,1.7,.4,1) forwards;
+  }
+  @keyframes certSeal{to{transform:scale(1) rotate(-8deg);}}
+  .cert h2{font-family:'Noto Serif TC',serif; font-size:1.6rem; margin:.3rem 0 .3rem;}
+  .cert .cert-sub{font-size:.82rem; color:var(--seal-red-dark); letter-spacing:.14em; margin-bottom:1rem;}
+  .cert p.msg{line-height:1.85; font-size:.92rem; margin-bottom:1.1rem;}
+  .cert .movie-chips{display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; margin-bottom:1.2rem;}
+  .cert .movie-chips span{background:rgba(156,43,38,0.08); border:1px solid var(--seal-red-dark); color:var(--seal-red-dark); font-size:.7rem; padding:.22rem .55rem; border-radius:999px;}
+  .cert-meta{
+    text-align:left; background:rgba(36,26,16,0.05); border-radius:8px;
+    padding:.8rem 1rem; margin-bottom:1rem; display:flex; flex-direction:column; gap:.35rem;
+  }
+  .cert-meta div{display:flex; justify-content:space-between; gap:.6rem; font-size:.78rem;}
+  .cert-meta span{color:var(--seal-red-dark); font-weight:700;}
+  .cert-meta b{color:var(--ink); font-weight:700; text-align:right; word-break:break-all;}
+  .cert-actions{display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:.7rem;}
+  .btn-linkedin{
+    flex:1; min-width:170px; display:flex; align-items:center; justify-content:center; gap:.4rem;
+    background:#0a66c2; color:#fff; text-decoration:none; border-radius:8px;
+    padding:.65rem 1rem; font-weight:700; font-size:.85rem;
+  }
+  .btn-linkedin:hover{background:#004182;}
+  .btn-download{
+    flex:1; min-width:170px; background:none; border:1.5px solid var(--gold-dim); color:var(--ink);
+    border-radius:8px; padding:.65rem 1rem; font-weight:700; font-size:.85rem; cursor:pointer;
+  }
+  .btn-download:hover{border-color:var(--seal-red); color:var(--seal-red-dark);}
+  .cert-note{font-size:.72rem; color:var(--gold-dim); line-height:1.6; margin-bottom:.8rem;}
+  .cert-footer{font-size:.7rem; color:var(--gold-dim); letter-spacing:.1em; margin-top:.5rem;}
+
+  @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}}
+  @media (max-width:520px){
+    .char-card{width:100%;}
+    .keyrack-label span{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ CHARACTER SELECT SCREEN ============ -->
+<div class="char-select" id="charSelectScreen">
+  <div class="brand-seal">朕</div>
+  <h1 class="brush">電影考古解密</h1>
+  <p class="lead">深宮密卷記載：世間流傳的十五段光影秘辛，藏著開啟「朕之秘寶」的七把鑰匙。<br>請先留下你的名字，再選擇你的考古身分，展開專屬於你的解密之旅。</p>
+
+  <div class="name-input-wrap">
+    <label for="playerNameInput">你的名字（將顯示在通關證書上）</label>
+    <input type="text" id="playerNameInput" placeholder="請輸入姓名，例如：曾奕瑋" maxlength="20">
+  </div>
+
+  <div class="char-cards">
+    <div class="char-card pink" id="pickMengmeng">
+      <div class="cc-avatar">🐾</div>
+      <div class="cc-tag">親子模式</div>
+      <div class="cc-name">萌萌</div>
+      <div class="cc-desc">見習考古官，年紀還小，只認得出好看的卡通與闔家電影。十五道封印裡全是孩子也能看的動畫經典。</div>
+      <div class="cc-cta">選擇萌萌 →</div>
+    </div>
+    <div class="char-card" id="pickMengba">
+      <div class="cc-avatar">🧭</div>
+      <div class="cc-tag">影史模式</div>
+      <div class="cc-name">萌爸</div>
+      <div class="cc-desc">領隊考古官，看過的電影橫跨影史各時期。十五道封印全是大人向的經典尋寶、解謎與劫盜電影。</div>
+      <div class="cc-cta">選擇萌爸 →</div>
+    </div>
+  </div>
+  <p class="name-warn hidden" id="nameWarn">請先輸入你的名字，才能開始解密喔！</p>
+</div>
+
+<!-- ============ MAIN GAME SCREEN ============ -->
+<div id="gameWrap" class="hidden">
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-seal-sm">朕</div>
+        <div class="brand-text">
+          <div class="t1 brush" style="font-size:1.1rem;">朕的尋寶迷城</div>
+          <div class="t2">
+            <span id="whoAmI">萌萌模式</span>
+            <button class="switch-char" id="switchChar">切換角色</button>
+          </div>
+        </div>
+      </div>
+      <div class="keyrack">
+        <div class="keyrack-slots" id="keyrackSlots"></div>
+        <div class="keyrack-label"><b id="keyCount">0</b> <span>/ 7 把鑰匙</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="who">
+      <span class="av" id="heroAv">🐾</span>
+      <span id="heroWho">萌萌的動畫電影考古隊</span>
+    </div>
+    <h1 class="brush">電影考古解密</h1>
+    <p class="sub" id="heroSub">每道封印都藏著一段電影線索，五個選項全都是真實存在的電影——點開任何一個都能看到詳細介紹，選對了就能拿到鑰匙！</p>
+    <div class="hero-progress">
+      <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+      <div class="bar-text"><span id="progressText">尚未解開任何封印 · 0 / 15 已解密</span></div>
+    </div>
+  </section>
+
+  <div class="navigator" id="navigator"></div>
+
+  <div class="stage-wrap">
+    <div class="task-card" id="taskCard"></div>
+    <div class="stage-nav">
+      <button class="nav-btn" id="prevBtn">← 上一題</button>
+      <button class="nav-btn" id="nextBtn">下一題 →</button>
+    </div>
+  </div>
+
+  <div class="vault">
+    <div class="vault-box">
+      <span class="vault-icon">🗝️</span>
+      <h2 class="serif">朕之秘寶密室</h2>
+      <p>集滿七把鑰匙，密室的封印便會鬆動。剩餘的任務仍可繼續解密，以求「全卷通關」的至高榮耀。</p>
+      <button class="btn-open" id="btnOpenVault">開啟秘寶 →</button>
+    </div>
+  </div>
+
+  <footer class="page-footer">© THE KING TSENG AI 朕的家 · 電影考古解密特輯</footer>
+</div>
+
+<!-- Final Certificate Modal -->
+<div class="overlay" id="certOverlay">
+  <div class="modal cert" id="certModal">
+    <button class="modal-close" id="closeCert" aria-label="關閉">✕</button>
+    <div class="cert-seal">璽</div>
+    <h2 class="serif">秘寶已開！</h2>
+    <div class="cert-sub">朕之認證 · 電影考古隊通關證書</div>
+    <p class="msg" id="certMsg"></p>
+    <div class="movie-chips" id="certChips"></div>
+
+    <div class="cert-meta">
+      <div><span>頒發對象</span><b id="certRecipientText"></b></div>
+      <div><span>證照名稱</span><b id="certNameText"></b></div>
+      <div><span>頒發單位</span><b>THE KING TSENG</b></div>
+      <div><span>頒發日期</span><b id="certDateText"></b></div>
+      <div><span>證照編號</span><b id="certIdText"></b></div>
+    </div>
+
+    <div class="cert-actions">
+      <a class="btn-linkedin" id="btnLinkedIn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        加入 LinkedIn 履歷
+      </a>
+      <button class="btn-download" id="btnDownloadCert">下載證書圖片 ↓</button>
+    </div>
+    <p class="cert-note">提示：若這個網頁已部署到公開網址（例如 Netlify），LinkedIn 認證裡的「顯示證照」連結會更完整；本機開啟時，記得改用下載的證書圖片作為附件。</p>
+
+    <div class="cert-footer">THE KING TSENG · 朕的尋寶迷城</div>
+  </div>
+</div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+(function(){
+  const numerals = ["一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五"];
+  const optTags = ["甲","乙","丙","丁","戊"];
+  const KEYS_NEEDED = 7;
+
+  // ========================================================
+  // DATA — 萌萌模式（卡通／闔家電影）
+  // ========================================================
+  const KIDS_TASKS = [
+    {
+      title:"偷月亮的大壞蛋",
+      clue:"一位自認是世界頭號大壞蛋的神偷，策劃了偷走整座金字塔甚至月球的瘋狂計畫，卻在收養三個孤兒後，內心逐漸被溫暖融化。",
+      hint:"提示：他身邊那群只會說擬聲語的黃色夥伴，比他自己還受歡迎。",
+      correct:0,
+      options:[
+        {name:"神偷奶爸", meta:"2010年｜克里斯瑞納德、皮耶柯芬執導｜史提夫卡爾配音", feature:"誇張荒誕的偷竊計畫背後，藏著一段意外溫馨的親情故事，也捧紅了黃色小小兵。",
+         bonus:{technique:"用誇張荒誕的偷竊計畫作喜劇噱頭，反襯後段親情線的溫馨真摯，是動畫喜劇「反差萌」的經典範例。", legacy:"衍生出《小小兵》系列電影，成為照明娛樂公司最重要的動畫IP。"}},
+        {name:"動物方城市", meta:"2016年｜拜倫霍華、瑞奇摩爾執導｜金妮佛古德溫配音", feature:"講的是兔子警官與狐狸騙子聯手破案，探討偏見與夢想，並沒有「偷月亮」的橋段。"},
+        {name:"功夫熊貓", meta:"2008年｜馬克奧斯本、約翰史蒂芬森執導｜傑克布萊克配音", feature:"講胖貓熊阿波成為神龍大俠的勵志故事，主角是笨拙的功夫愛好者，不是神偷。"},
+        {name:"天外奇蹟", meta:"2009年｜彼特達克特執導｜艾德阿斯納配音", feature:"老爺爺用氣球把房子飛上天尋找天堂瀑布，主題是懷念亡妻與冒險，並非偷竊喜劇。"},
+        {name:"小小兵", meta:"2015年｜皮耶柯芬、凱爾巴達執導｜桑德拉布拉克主演", feature:"是《神偷奶爸》的衍生前傳，主角換成三隻小小兵尋找新主人，本身不是原始的「神偷」故事。"}
+      ]
+    },
+    {
+      title:"橫渡大海的魚爸爸",
+      clue:"一位過度保護孩子的小丑魚爸爸，因為兒子被潛水員抓走，鼓起勇氣橫渡整片汪洋大海，一路尋找兒子的下落。",
+      hint:"提示：他最著名的口頭禪，就是不斷提醒自己要朝著東澳洋流游過去。",
+      correct:0,
+      options:[
+        {name:"海底總動員", meta:"2003年｜安德魯史丹頓執導｜亞伯特布魯克斯配音", feature:"用一趟橫渡大洋的父子尋人之旅，探討放手與信任，是皮克斯最賣座的動畫之一。",
+         bonus:{technique:"用海洋中形形色色的生物與危機作為公路電影式的關卡設計，讓尋子過程充滿冒險節奏。", legacy:"確立皮克斯「原創動畫也能全球賣座」的地位，衍生續集《海底總動員2：多莉去哪兒》。"}},
+        {name:"海洋奇緣", meta:"2016年｜朗克萊門特、約翰馬斯克執導｜奧莉伊·卡拉瓦荷配音", feature:"講的是玻里尼西亞少女出海尋找半神毛伊拯救海洋，主角是人類女孩，不是魚爸爸。"},
+        {name:"小美人魚", meta:"1989年｜朗克萊門特、約翰馬斯克執導｜茱蒂班森配唱", feature:"講人魚公主渴望變成人類的故事，海底世界背景相似，但主線是愛情與身分認同。"},
+        {name:"尋夢環遊記", meta:"2017年｜李安克里奇執導｜安東尼岡薩雷茲配音", feature:"講墨西哥男孩闖入亡靈世界尋找音樂夢想與曾祖父的故事，場景在陸地與靈界，非海底。"},
+        {name:"馴龍高手", meta:"2010年｜迪恩德布洛斯、克里斯桑德斯執導｜傑巴魯切爾配音", feature:"講維京少年與受傷小龍建立友誼的故事，主題是馴服而非尋找失蹤家人。"}
+      ]
+    },
+    {
+      title:"凍結王國的姊妹",
+      clue:"一位擁有冰雪魔法卻害怕傷害家人的公主，在意外凍結整座王國後獨自逃往雪山，她的妹妹決定跋山涉水去找她，證明真愛不只限於王子與公主。",
+      hint:"提示：她逃到山上蓋了一座冰做的城堡，還唱了一首紅遍全球的主題曲。",
+      correct:0,
+      options:[
+        {name:"冰雪奇緣", meta:"2013年｜克里斯巴克、珍妮佛李執導｜伊迪娜曼佐配唱", feature:"用姊妹情取代傳統「真愛之吻」設定，主題曲〈Let It Go〉席捲全球。",
+         bonus:{technique:"用歌曲推進劇情與角色內心轉折，讓〈Let It Go〉成為角色自我覺醒的關鍵場景。", legacy:"打破傳統公主片的戀愛敘事框架，帶動迪士尼後續作品更重視女性角色的自我成長。"}},
+        {name:"魔髮奇緣", meta:"2010年｜拜倫霍華、內森格雷諾執導｜曼蒂摩爾配唱", feature:"講被囚禁高塔的長髮公主與神偷搭檔逃亡尋找身世的故事，重點是頭髮魔法而非冰雪。"},
+        {name:"冰原歷險記", meta:"2002年｜卡洛斯沙爾丹哈執導｜雷羅曼諾配音", feature:"講長毛象、樹懶與劍齒虎護送人類嬰兒回部落的故事，背景在冰河時期而非奇幻王國。"},
+        {name:"獅子王", meta:"1994年｜羅傑亞勒斯、羅伯明可夫執導｜馬修布洛德里克配音", feature:"講小獅子辛巴流亡後回鄉奪回王位的故事，主題是責任與傳承，沒有冰雪魔法。"},
+        {name:"勇敢傳說", meta:"2012年｜馬克安德魯斯、布蘭達查普曼執導｜凱莉麥克唐納配音", feature:"講蘇格蘭公主為改變命運求助女巫，卻意外把母親變成熊的故事，主題是母女而非姊妹。"}
+      ]
+    },
+    {
+      title:"兔子與狐狸的都市案件",
+      clue:"一位立志成為警察的兔子，在充滿各種動物的大都市裡，與一隻狡猾的狐狸搭檔攜手，一起查出讓掠食者變得凶暴的神秘陰謀。",
+      hint:"提示：她是這座城市裡第一位當上警察的兔子。",
+      correct:0,
+      options:[
+        {name:"動物方城市", meta:"2016年｜拜倫霍華、瑞奇摩爾執導｜金妮佛古德溫配音", feature:"用擬人化動物都市探討偏見與刻板印象，是迪士尼少見帶有社會議題深度的動畫。",
+         bonus:{technique:"用兔子與狐狸這對「天敵」搭檔破案，直接呼應片中探討的偏見主題，角色關係本身就是劇本論點。", legacy:"成為近年動畫探討社會議題的代表作，也讓「動物擬人都市」成為熱門動畫設定。"}},
+        {name:"功夫熊貓", meta:"2008年｜馬克奧斯本執導｜傑克布萊克配音", feature:"講熊貓阿波意外被選為神龍大俠，主線是武術與自我認同，並非警察辦案。"},
+        {name:"馬達加斯加", meta:"2005年｜艾瑞克達奈爾執導｜班史提勒配音", feature:"講動物園動物意外流落野生島嶼的冒險喜劇，場景在叢林而非都市。"},
+        {name:"天外奇蹟", meta:"2009年｜彼特達克特執導｜艾德阿斯納配音", feature:"講老爺爺與男孩飛屋冒險尋找天堂瀑布，與破案劇情無關。"},
+        {name:"尋夢環遊記", meta:"2017年｜李安克里奇執導｜安東尼岡薩雷茲配音", feature:"講男孩穿越到亡靈世界尋找音樂夢想，場景與動物都市無關。"}
+      ]
+    },
+    {
+      title:"牛仔與太空騎警的較勁",
+      clue:"一個牛仔玩偶原本是主人最愛的玩具，直到一位太空騎警玩具的出現搶走了他的地位，兩人從互相較勁到攜手合作，只為了平安回到主人身邊。",
+      hint:"提示：他的胸前有主人用麥克筆寫上的名字，背後拉繩會說出經典台詞。",
+      correct:0,
+      options:[
+        {name:"玩具總動員", meta:"1995年｜約翰拉薩特執導｜湯姆漢克斯配音", feature:"全球第一部全電腦動畫長片，開啟皮克斯動畫王朝的序幕。",
+         bonus:{technique:"用玩具視角觀察人類世界，道具與場景比例都經過精心設計，奠定皮克斯說故事的細膩基礎。", legacy:"開啟電腦動畫長片時代，讓胡迪與巴斯光年成為橫跨三十年的經典動畫符號。"}},
+        {name:"汽車總動員", meta:"2006年｜約翰拉薩特執導｜歐文威爾森配音", feature:"講傲慢賽車閃電麥坤在小鎮學會謙遜的故事，主角是車子而非玩具。"},
+        {name:"怪獸電力公司", meta:"2001年｜彼特達克特執導｜比利克里斯托配音", feature:"講怪獸靠嚇小孩尖叫聲發電的世界，主角是怪獸而非玩具。"},
+        {name:"腦筋急轉彎", meta:"2015年｜彼特達克特執導｜艾美波勒配音", feature:"講少女腦中五種情緒角色的內心冒險，並非玩具間的友情故事。"},
+        {name:"海底總動員", meta:"2003年｜安德魯史丹頓執導｜亞伯特布魯克斯配音", feature:"講小丑魚爸爸橫渡大海找兒子的故事，場景在海洋而非兒童房。"}
+      ]
+    },
+    {
+      title:"熱愛功夫的熊貓",
+      clue:"一隻圓滾滾的熊貓熱愛功夫卻毫無天分，卻陰錯陽差被選為預言中的「神龍大俠」，必須在師父與五位高手的訓練下，對抗曾經的功夫高手雪豹。",
+      hint:"提示：他最喜歡吃包子，卻意外成為傳說中的英雄。",
+      correct:0,
+      options:[
+        {name:"功夫熊貓", meta:"2008年｜馬克奧斯本、約翰史蒂芬森執導｜傑克布萊克配音", feature:"用喜劇手法包裝正統功夫哲學，「相信自己」是全片核心主題。",
+         bonus:{technique:"用中國水墨畫風的開場動畫與功夫招式設計，向中國武俠文化致敬。", legacy:"成為好萊塢少見成功詮釋中國文化元素的動畫系列，衍生多部續集與影集。"}},
+        {name:"花木蘭", meta:"1998年｜巴瑞庫克、東尼班克羅夫執導｜溫明娜配唱", feature:"講女扮男裝代父從軍的故事，背景是戰爭而非武術比武大會。"},
+        {name:"馴龍高手", meta:"2010年｜迪恩德布洛斯執導｜傑巴魯切爾配音", feature:"講維京少年與龍建立友誼的故事，主角不是熊貓也非武術高手。"},
+        {name:"獅子王", meta:"1994年｜羅傑亞勒斯執導｜馬修布洛德里克配音", feature:"講小獅子流亡歸鄉奪回王位的故事，與功夫學習無關。"},
+        {name:"尋夢環遊記", meta:"2017年｜李安克里奇執導｜安東尼岡薩雷茲配音", feature:"講男孩穿越亡靈世界尋找音樂夢想，與武術訓練無關。"}
+      ]
+    },
+    {
+      title:"高塔裡的長髮公主",
+      clue:"一位擁有魔法長髮、從小被囚禁在高塔裡的公主，趁著養母外出，說服一名闖入高塔的神偷帶她出去看一年一度的天燈祭典，展開了一場尋找真實身世的冒險。",
+      hint:"提示：她的頭髮長到可以當繩子用，還會發光治癒傷口。",
+      correct:0,
+      options:[
+        {name:"魔髮奇緣", meta:"2010年｜拜倫霍華、內森格雷諾執導｜曼蒂摩爾配唱", feature:"改編自格林童話《長髮公主》，天燈祭典場景成為經典浪漫畫面。",
+         bonus:{technique:"用「長髮」貫穿全片的視覺與能力設計，髮絲既是牢籠也是拯救工具，象徵意義強烈。", legacy:"重新啟動迪士尼公主片的3D動畫製作路線，帶動後續多部公主電影復興。"}},
+        {name:"冰雪奇緣", meta:"2013年｜克里斯巴克執導｜伊迪娜曼佐配唱", feature:"講兩位公主姊妹的冰雪魔法與親情羈絆，沒有高塔囚禁的設定。"},
+        {name:"小美人魚", meta:"1989年｜朗克萊門特執導｜茱蒂班森配唱", feature:"講人魚公主渴望變成人類、追求王子的故事，場景在海底王國。"},
+        {name:"阿拉丁", meta:"1992年｜朗克萊門特、約翰馬斯克執導｜史考特威因格配音", feature:"講街頭小子與神燈精靈的故事，場景在阿拉伯沙漠王國。"},
+        {name:"睡美人", meta:"1959年｜克萊德傑洛尼米執導｜瑪莉柯斯塔配唱", feature:"講公主受詛咒沉睡百年，靠王子之吻甦醒的經典故事，沒有神偷搭檔的設定。"}
+      ]
+    },
+    {
+      title:"出海尋回海洋之心",
+      clue:"一位玻里尼西亞酋長之女不顧眾人反對，獨自駕船出海尋找半神英雄，只為了歸還被偷走的海洋女神之心，拯救家鄉即將枯萎的島嶼。",
+      hint:"提示：她要找的半神英雄，用一支魚鉤法寶到處惹麻煩。",
+      correct:0,
+      options:[
+        {name:"海洋奇緣", meta:"2016年｜朗克萊門特、約翰馬斯克執導｜奧莉伊·卡拉瓦荷配唱", feature:"首位不以戀愛為主線的迪士尼公主電影，強調自我探索與海洋文化。",
+         bonus:{technique:"用真實玻里尼西亞航海文化與神話做研究基礎，讓角色的冒險動機根植於文化脈絡而非單純戀愛。", legacy:"帶動迪士尼公主角色類型轉型，此後更多公主以「自我實現」而非「愛情」作為敘事核心。"}},
+        {name:"小美人魚", meta:"1989年｜朗克萊門特執導｜茱蒂班森配唱", feature:"講人魚公主為愛變成人類的故事，主題是愛情犧牲而非尋回失物。"},
+        {name:"阿拉丁", meta:"1992年｜朗克萊門特、約翰馬斯克執導｜史考特威因格配音", feature:"講街頭小子藉神燈精靈翻身的故事，場景在陸地沙漠王國。"},
+        {name:"尋夢環遊記", meta:"2017年｜李安克里奇執導｜安東尼岡薩雷茲配音", feature:"講男孩為了音樂夢想闖入亡靈世界的故事，與航海無關。"},
+        {name:"花木蘭", meta:"1998年｜巴瑞庫克執導｜溫明娜配唱", feature:"講女扮男裝代父從軍抗敵的故事，主題是戰爭而非航海尋寶。"}
+      ]
+    },
+    {
+      title:"腦中的五種情緒",
+      clue:"一位剛搬家的少女腦海中，住著樂樂、憂憂、怒怒、驚驚、厭厭五種情緒角色，牠們必須在少女的記憶總部裡合作，才能讓她走出適應新環境的低潮。",
+      hint:"提示：她腦中的情緒角色，每一位都有自己的專屬顏色。",
+      correct:0,
+      options:[
+        {name:"腦筋急轉彎", meta:"2015年｜彼特達克特執導｜艾美波勒配音", feature:"用擬人化情緒角色具象化心理歷程，是少見探討兒童情緒教育的動畫。",
+         bonus:{technique:"把「記憶球」「性格島」等抽象心理概念具象化為可視畫面，讓兒童也能理解複雜情緒運作。", legacy:"被許多心理學家與教育工作者推薦作為兒童情緒教育教材，影響動畫處理心理議題的方式。"}},
+        {name:"天外奇蹟", meta:"2009年｜彼特達克特執導｜艾德阿斯納配音", feature:"講老爺爺用氣球飛屋圓夢的故事，主題是懷念與放下，並非情緒角色設定。"},
+        {name:"怪獸電力公司", meta:"2001年｜彼特達克特執導｜比利克里斯托配音", feature:"講怪獸靠嚇唬小孩發電的職場故事，與情緒角色無關。"},
+        {name:"尋夢環遊記", meta:"2017年｜李安克里奇執導｜安東尼岡薩雷茲配音", feature:"講男孩穿越亡靈世界尋找音樂夢想，主題是家族與記憶而非情緒管理。"},
+        {name:"動物方城市", meta:"2016年｜拜倫霍華執導｜金妮佛古德溫配音", feature:"講兔子警官與狐狸搭檔破案的故事，與腦內情緒世界無關。"}
+      ]
+    },
+    {
+      title:"少年與黑龍的友情",
+      clue:"一位維京部落裡體型瘦小的少年，意外馴服了一隻族人視為天敵的黑色飛龍，兩人從敵對到成為最好的朋友，也翻轉了整個部落對龍族的看法。",
+      hint:"提示：他馴服的那隻黑龍，因為沒有牙齒而得到一個可愛的暱稱。",
+      correct:0,
+      options:[
+        {name:"馴龍高手", meta:"2010年｜迪恩德布洛斯、克里斯桑德斯執導｜傑巴魯切爾配音", feature:"用少年與龍的友情翻轉「屠龍才是英雄」的傳統設定。",
+         bonus:{technique:"用「小嗝嗝與無牙仔」的信任建立過程，取代傳統屠龍敘事，強調理解而非征服。", legacy:"成為近十年最成功的原創動畫系列之一，衍生三部曲電影與多部電視動畫。"}},
+        {name:"冰原歷險記", meta:"2002年｜卡洛斯沙爾丹哈執導｜雷羅曼諾配音", feature:"講長毛象、樹懶與劍齒虎護送人類嬰兒回部落的冰河時代冒險，沒有龍族設定。"},
+        {name:"史瑞克", meta:"2001年｜安德魯亞當森執導｜麥克邁爾斯配音", feature:"講綠色怪物史瑞克為了奪回沼澤而護送公主的故事，主題是顛覆童話刻板印象。"},
+        {name:"功夫熊貓", meta:"2008年｜馬克奧斯本執導｜傑克布萊克配音", feature:"講熊貓阿波成為神龍大俠的武術喜劇，與馴養龍族無關。"},
+        {name:"獅子王", meta:"1994年｜羅傑亞勒斯執導｜馬修布洛德里克配音", feature:"講小獅子流亡歸鄉奪回王位的故事，背景是非洲草原而非維京部落。"}
+      ]
+    },
+    {
+      title:"氣球屋的南美冒險",
+      clue:"一位喪偶的孤僻老爺爺，把成千上萬顆氣球綁在自己家上，帶著誤闖進來的小男孩一起飛向南美洲，只為完成與亡妻年輕時的夢想約定。",
+      hint:"提示：他家屋頂綁滿了五顏六色的氣球，像一朵飄浮的花。",
+      correct:0,
+      options:[
+        {name:"天外奇蹟", meta:"2009年｜彼特達克特執導｜艾德阿斯納配音", feature:"開場數分鐘無對白的婚姻蒙太奇，是動畫史上最動人的段落之一。",
+         bonus:{technique:"用氣球屋這個極具視覺衝擊力的意象，把「放下過去、擁抱新關係」的主題具象化。", legacy:"是少數同時打動兒童與成人觀眾的動畫，開場的無言蒙太奇更成為電影教學經典範例。"}},
+        {name:"尋夢環遊記", meta:"2017年｜李安克里奇執導｜安東尼岡薩雷茲配音", feature:"講男孩穿越亡靈世界尋找音樂夢想與家族記憶，場景在墨西哥而非飛屋冒險。"},
+        {name:"腦筋急轉彎", meta:"2015年｜彼特達克特執導｜艾美波勒配音", feature:"講少女腦中情緒角色的內心冒險，與飛屋冒險無關。"},
+        {name:"瓦力", meta:"2008年｜安德魯史丹頓執導｜班貝特配音", feature:"講孤獨機器人在末日地球默默清理垃圾、渴望陪伴的故事，場景在太空與廢棄地球。"},
+        {name:"玩具總動員", meta:"1995年｜約翰拉薩特執導｜湯姆漢克斯配音", feature:"講牛仔玩偶與太空騎警玩具間的友情競爭，與老爺爺飛屋冒險無關。"}
+      ]
+    },
+    {
+      title:"渴望雙腳的人魚",
+      clue:"一位對人類世界充滿好奇的人魚公主，不惜與海底女巫交易失去美妙歌聲，只為換取雙腳、走上陸地追求心儀的王子。",
+      hint:"提示：她把聲音交給了一位擁有八隻觸手的海底女巫。",
+      correct:0,
+      options:[
+        {name:"小美人魚", meta:"1989年｜朗克萊門特、約翰馬斯克執導｜茱蒂班森配唱", feature:"開啟了迪士尼動畫文藝復興時期，音樂劇風格的公主故事重新席捲全球。",
+         bonus:{technique:"用「犧牲聲音換取雙腳」的交易設定，把追夢的代價具象化，強化戲劇張力。", legacy:"這部片的成功直接開啟迪士尼動畫「文藝復興」十年黃金期，帶動後續《美女與野獸》《阿拉丁》等經典誕生。"}},
+        {name:"海洋奇緣", meta:"2016年｜朗克萊門特、約翰馬斯克執導｜奧莉伊·卡拉瓦荷配唱", feature:"講玻里尼西亞少女出海尋找半神歸還海洋之心，主題是自我實現而非戀愛。"},
+        {name:"海底總動員", meta:"2003年｜安德魯史丹頓執導｜亞伯特布魯克斯配音", feature:"講小丑魚爸爸橫渡大海尋找兒子的故事，主角是魚爸爸而非人魚公主。"},
+        {name:"魔髮奇緣", meta:"2010年｜拜倫霍華執導｜曼蒂摩爾配唱", feature:"講被囚禁高塔的長髮公主逃出尋找身世的故事，場景在陸地王國。"},
+        {name:"睡美人", meta:"1959年｜克萊德傑洛尼米執導｜瑪莉柯斯塔配唱", feature:"講公主受詛咒沉睡百年，靠王子之吻甦醒的故事，與海底世界無關。"}
+      ]
+    },
+    {
+      title:"神燈裡的三個願望",
+      clue:"一位在市集裡靠偷竊維生的貧窮青年，意外進入沙漠中神秘的奇蹟洞穴，找到了一盞能實現三個願望的神燈，從此人生徹底翻轉。",
+      hint:"提示：他有一隻名叫阿布的猴子夥伴，還騎著一張會飛的魔毯。",
+      correct:0,
+      options:[
+        {name:"阿拉丁", meta:"1992年｜朗克萊門特、約翰馬斯克執導｜羅賓威廉斯配音(神燈精靈)", feature:"羅賓威廉斯即興演出的神燈精靈，成為動畫配音表演的經典典範。",
+         bonus:{technique:"用神燈精靈這個能隨意變形、瘋狂玩笑的角色，打破傳統童話裡配角只是陪襯的框架。", legacy:"是迪士尼動畫文藝復興的代表作之一，也讓「街頭小子逆襲」成為經典敘事模板。"}},
+        {name:"小美人魚", meta:"1989年｜朗克萊門特執導｜茱蒂班森配唱", feature:"講人魚公主渴望變成人類的故事，場景在海底王國而非沙漠。"},
+        {name:"魔髮奇緣", meta:"2010年｜拜倫霍華執導｜曼蒂摩爾配唱", feature:"講長髮公主與神偷搭檔逃出高塔的故事，場景在歐式王國而非阿拉伯沙漠。"},
+        {name:"花木蘭", meta:"1998年｜巴瑞庫克執導｜溫明娜配唱", feature:"講女扮男裝代父從軍抗敵的故事，背景是中國古代戰爭。"},
+        {name:"獅子王", meta:"1994年｜羅傑亞勒斯執導｜馬修布洛德里克配音", feature:"講小獅子流亡歸鄉奪回王位的故事，背景是非洲草原王國。"}
+      ]
+    },
+    {
+      title:"草原上的王位傳承",
+      clue:"一頭年幼的獅子王子因為叔叔的陰謀，被迫遠離家鄉流浪異地，直到長大後才鼓起勇氣回到草原，奪回原本屬於他的王位。",
+      hint:"提示：他的叔叔害死了他的父親，還把責任全部推到他身上。",
+      correct:0,
+      options:[
+        {name:"獅子王", meta:"1994年｜羅傑亞勒斯、羅伯明可夫執導｜馬修布洛德里克配音", feature:"靈感取材自莎士比亞《哈姆雷特》，是迪士尼動畫史上最賣座的作品之一。",
+         bonus:{technique:"用「牛羚大遷徙谷底刺殺」等壯闊場面搭配磅礡配樂，把王室悲劇提升到史詩格局。", legacy:"啟發了百老匯同名音樂劇長銷至今，也讓「哈庫呐馬他他」成為全球流行語。"}},
+        {name:"馴龍高手", meta:"2010年｜迪恩德布洛斯執導｜傑巴魯切爾配音", feature:"講維京少年與龍建立友誼的故事，與王位爭奪無關。"},
+        {name:"功夫熊貓", meta:"2008年｜馬克奧斯本執導｜傑克布萊克配音", feature:"講熊貓阿波成為神龍大俠的武術喜劇，與草原王位無關。"},
+        {name:"尋夢環遊記", meta:"2017年｜李安克里奇執導｜安東尼岡薩雷茲配音", feature:"講男孩闖入亡靈世界尋找音樂夢想與家族記憶，與獅群無關。"},
+        {name:"動物方城市", meta:"2016年｜拜倫霍華執導｜金妮佛古德溫配音", feature:"講兔子警官與狐狸搭檔破案的都市故事，與草原王位傳承無關。"}
+      ]
+    },
+    {
+      title:"亡靈節裡的音樂夢",
+      clue:"一位熱愛音樂卻被家族禁止碰觸樂器的墨西哥男孩，在亡靈節那晚意外闖入五彩繽紛的亡靈世界，必須找到已故的音樂家曾祖父，才能在天亮前回到人間。",
+      hint:"提示：他的曾曾祖母不准家裡任何人碰音樂，因為那奪走了她的丈夫。",
+      correct:0,
+      options:[
+        {name:"尋夢環遊記", meta:"2017年｜李安克里奇執導｜安東尼岡薩雷茲配音", feature:"取材自墨西哥亡靈節文化，用音樂串起跨越生死的家族記憶。",
+         bonus:{technique:"用「被遺忘的靈魂會徹底消失」的設定，把「記得」這件事的重量具象化，賺人熱淚。", legacy:"讓全球觀眾重新認識墨西哥亡靈節文化，也拿下奧斯卡最佳動畫長片與最佳原創歌曲。"}},
+        {name:"天外奇蹟", meta:"2009年｜彼特達克特執導｜艾德阿斯納配音", feature:"講老爺爺帶氣球屋飛往南美洲圓夢的故事，與亡靈世界無關。"},
+        {name:"海洋奇緣", meta:"2016年｜朗克萊門特、約翰馬斯克執導｜奧莉伊·卡拉瓦荷配唱", feature:"講玻里尼西亞少女出海尋找半神歸還海洋之心，場景在大洋洲。"},
+        {name:"怪獸電力公司", meta:"2001年｜彼特達克特執導｜比利克里斯托配音", feature:"講怪獸靠嚇唬小孩尖叫聲發電的職場喜劇，與亡靈節無關。"},
+        {name:"動物方城市", meta:"2016年｜拜倫霍華執導｜金妮佛古德溫配音", feature:"講兔子警官與狐狸搭檔破案的都市故事，與音樂夢想無關。"}
+      ]
+    }
+  ];
+
+  // ========================================================
+  // DATA — 萌爸模式（大人向影史經典）
+  // ========================================================
+  const ADULT_TASKS = [
+    {
+      title:"沙漠中的木箱",
+      clue:"一位戴著牛仔帽、揮舞長鞭的考古學教授，在南美叢林躲過巨石陷阱後，又搶在納粹軍隊之前深入埃及沙漠，尋找存放著上帝十誡石板的古老木箱。",
+      hint:"提示：主角的皮鞭與帽子是他的招牌配件，片名中有「奇兵」二字。",
+      correct:2,
+      options:[
+        {name:"神鬼傳奇", meta:"1999年｜史蒂芬索莫斯執導｜布蘭登費雪主演", feature:"講傭兵與學者在埃及沙漠喚醒木乃伊祭司的恐怖冒險喜劇，同樣是沙漠尋寶但走向截然不同。"},
+        {name:"古墓奇兵", meta:"2001年｜西蒙魏斯特執導｜安潔莉娜裘莉主演", feature:"改編自電玩，女考古學家蘿拉在吳哥窟尋找操控時間的神器，是女性版考古冒險代表。"},
+        {name:"奪寶奇兵", meta:"1981年｜史蒂芬史匹柏執導｜哈里遜福特主演", feature:"開創現代冒險動作片模板，開場的巨石追逐戲是影史經典畫面。",
+         bonus:{technique:"用「皮鞭與帽子」建立角色識別度，成為影史最容易被模仿致敬的符號之一。", legacy:"直接影響了《國家寶藏》《秘境探險》等一整個尋寶類型片系譜。"}},
+        {name:"國家寶藏", meta:"2004年｜喬恩特托爾特執導｜尼可拉斯凱吉主演", feature:"講尋寶世家後代從博物館「借走」美國建國文件尋找聖殿騎士團寶藏，場景在美國本土而非埃及。"},
+        {name:"神鬼奇航：鬼盜船魔咒", meta:"2003年｜戈爾維賓斯基執導｜強尼戴普主演", feature:"講一群受阿茲特克黃金詛咒的海盜爭奪金幣的故事，場景在加勒比海而非沙漠。"}
+      ]
+    },
+    {
+      title:"羅浮宮的血字",
+      clue:"羅浮宮館長離奇死亡前，用自己的鮮血在地板畫下神秘符號。一位符號學教授必須沿著文藝復興名畫中隱藏的線索，解開一個被守護了兩千年的秘密。",
+      hint:"提示：片名直接取自畫下《蒙娜麗莎》的那位文藝復興大師之名。",
+      correct:2,
+      options:[
+        {name:"天使與魔鬼", meta:"2009年｜朗霍華執導｜湯姆漢克斯主演", feature:"同系列前傳，蘭登教授這次前往梵蒂岡解開光明會綁架樞機主教的陰謀，場景轉往羅馬。"},
+        {name:"地獄", meta:"2016年｜朗霍華執導｜湯姆漢克斯主演", feature:"蘭登教授失憶後循著但丁《神曲》的線索阻止生化病毒危機，是系列第三部。"},
+        {name:"達文西密碼", meta:"2006年｜朗霍華執導｜湯姆漢克斯主演", feature:"改編自丹布朗小說，用文藝復興名畫中的符號解開守護兩千年的秘密，引發全球宗教爭議話題。",
+         bonus:{technique:"以真實存在的畫作作為謎題載體，讓虛構情節與真實藝術品產生強烈真實感。", legacy:"帶動符號學驚悚片次類型興起，衍生《天使與魔鬼》《地獄》系列。"}},
+        {name:"國家寶藏", meta:"2004年｜喬恩特托爾特執導｜尼可拉斯凱吉主演", feature:"講從美國《獨立宣言》背面找出聖殿騎士團寶藏地圖的故事，場景在美國而非法國羅浮宮。"},
+        {name:"戴珍珠耳環的少女", meta:"2003年｜彼得韋伯執導｜史嘉蕾喬韓森主演", feature:"講荷蘭畫家與女僕之間曖昧共鳴的故事，是藝術傳記片而非驚悚解謎片。"}
+      ]
+    },
+    {
+      title:"甦醒的祭司",
+      clue:"一群探險者在撒哈拉沙漠深處找到失落之城，意外唸出古老經文，喚醒了三千年前因觸犯禁忌而遭活埋詛咒的埃及大祭司。",
+      hint:"提示：這具「祂」的身分，正是古埃及防腐處理過的屍體，也直接寫在片名裡。",
+      correct:3,
+      options:[
+        {name:"奪寶奇兵", meta:"1981年｜史蒂芬史匹柏執導｜哈里遜福特主演", feature:"講考古學教授搶在納粹之前找到法櫃的故事，同樣在沙漠尋寶但沒有復活的木乃伊。"},
+        {name:"神鬼奇航：鬼盜船魔咒", meta:"2003年｜戈爾維賓斯基執導｜強尼戴普主演", feature:"講受詛咒海盜爭奪阿茲特克金幣的故事，場景在加勒比海而非埃及沙漠。"},
+        {name:"博物館驚魂夜", meta:"2006年｜蕭恩李維執導｜班史提勒主演", feature:"講夜間警衛發現博物館展品因黃金石板魔力而復活的喜劇，場景在紐約博物館。"},
+        {name:"神鬼傳奇", meta:"1999年｜史蒂芬索莫斯執導｜布蘭登費雪主演", feature:"融合恐怖冒險與喜劇，先進的數位特效讓木乃伊祭司復活場面震撼全球。",
+         bonus:{technique:"用埃及神話與真實考古符號包裝恐怖元素，讓奇幻設定顯得有歷史根據。", legacy:"帶動整個神鬼傳奇系列與衍生作品，讓數位特效在動作恐怖片的應用更加普及。"}},
+        {name:"古墓奇兵", meta:"2001年｜西蒙魏斯特執導｜安潔莉娜裘莉主演", feature:"講女考古學家在吳哥窟尋找操控時間神器的故事，主角是動作女英雄而非傭兵。"}
+      ]
+    },
+    {
+      title:"莊園裡的女考古學家",
+      clue:"一位出身英國貴族莊園的女考古學家，繼承父親的探險精神，為了搶在神秘組織之前找到能操控時間的古老遺物，深入柬埔寨吳哥窟的廢墟。",
+      hint:"提示：改編自知名電玩，女主角的姓氏帶有「十字」的意涵。",
+      correct:1,
+      options:[
+        {name:"秘境探險", meta:"2022年｜盧本弗雷斯查特執導｜湯姆霍蘭德主演", feature:"改編自PlayStation電玩，年輕酒保與尋寶獵人合作尋找麥哲倫遺失的黃金寶藏。"},
+        {name:"古墓奇兵", meta:"2001年｜西蒙魏斯特執導｜安潔莉娜裘莉主演", feature:"改編自1996年同名電玩，蘿拉的雙槍造型與吳哥窟實景拍攝都是話題焦點。",
+         bonus:{technique:"大量運用真實古蹟場景搭配機關陷阱，營造出電玩關卡般的空間解謎節奏。", legacy:"是電玩改編電影的重要里程碑，為日後《秘境探險》等IP改編奠定商業可行性。"}},
+        {name:"神鬼傳奇", meta:"1999年｜史蒂芬索莫斯執導｜布蘭登費雪主演", feature:"講傭兵與學者喚醒埃及木乃伊祭司的恐怖冒險喜劇，與電玩改編無關。"},
+        {name:"奪寶奇兵", meta:"1981年｜史蒂芬史匹柏執導｜哈里遜福特主演", feature:"講考古學教授搶救法櫃的故事，是啟發後續尋寶片的原型之作。"},
+        {name:"國家寶藏", meta:"2004年｜喬恩特托爾特執導｜尼可拉斯凱吉主演", feature:"講尋寶世家後代找出美國建國文件密碼的故事，場景在美國而非柬埔寨。"}
+      ]
+    },
+    {
+      title:"獨立宣言背後的地圖",
+      clue:"一位尋寶世家的後代，為了不讓寶藏落入壞人之手，大膽從博物館「借走」了美國建國文件，因為他相信文件背面藏著通往聖殿騎士團寶藏的隱形地圖。",
+      hint:"提示：片名直接點出了他們要找的東西——一整個「國家」的「寶藏」。",
+      correct:2,
+      options:[
+        {name:"達文西密碼", meta:"2006年｜朗霍華執導｜湯姆漢克斯主演", feature:"講符號學教授解開羅浮宮名畫中隱藏秘密的故事，場景在法國而非美國。"},
+        {name:"秘境探險", meta:"2022年｜盧本弗雷斯查特執導｜湯姆霍蘭德主演", feature:"講年輕酒保與尋寶獵人尋找麥哲倫黃金的故事，場景橫跨多國而非聚焦美國歷史。"},
+        {name:"國家寶藏", meta:"2004年｜喬恩特托爾特執導｜尼可拉斯凱吉主演", feature:"大膽把美國《獨立宣言》、共濟會等真實歷史符號編織成合法尋寶冒險。",
+         bonus:{technique:"善用美金鈔票、自由鐘等日常可見的歷史符號鋪陳謎題，讓觀眾覺得線索就在身邊。", legacy:"帶動2000年代歷史解謎冒險片風潮，確立迪士尼闔家向動作冒險片的製作模式。"}},
+        {name:"奪寶奇兵", meta:"1981年｜史蒂芬史匹柏執導｜哈里遜福特主演", feature:"講考古學教授搶救法櫃的沙漠冒險，是啟發這類尋寶片的原型之作。"},
+        {name:"神鬼奇航：鬼盜船魔咒", meta:"2003年｜戈爾維賓斯基執導｜強尼戴普主演", feature:"講受詛咒海盜爭奪阿茲特克金幣的故事，場景在加勒比海。"}
+      ]
+    },
+    {
+      title:"月光下現形的船員",
+      clue:"一群海盜受到古老阿茲特克黃金的詛咒糾纏，只要月光照到他們，就會現出白骨原形，唯有集齊所有流失的金幣並奉獻鮮血，才能解除詛咒。",
+      hint:"提示：故事發生在加勒比海，主角船長總是搖搖晃晃、口齒不清。",
+      correct:3,
+      options:[
+        {name:"魔戒首部曲：魔戒現身", meta:"2001年｜彼得傑克森執導｜伊利亞伍德主演", feature:"講遠征隊護送魔戒前往末日火山摧毀的奇幻史詩，與海盜詛咒無關。"},
+        {name:"瞞天過海", meta:"2001年｜史蒂芬索德柏執導｜喬治克隆尼主演", feature:"講神偷團隊洗劫拉斯維加斯賭場金庫的劫盜喜劇，場景在現代賭城。"},
+        {name:"神鬼傳奇", meta:"1999年｜史蒂芬索莫斯執導｜布蘭登費雪主演", feature:"講喚醒埃及木乃伊祭司的恐怖冒險喜劇，與海盜無關。"},
+        {name:"神鬼奇航：鬼盜船魔咒", meta:"2003年｜戈爾維賓斯基執導｜強尼戴普主演", feature:"改編自迪士尼樂園遊樂設施，強尼戴普顛覆傳統英雄形象的表演意外成為觀眾最愛。",
+         bonus:{technique:"用月光現形骷髏船員這種視覺化強烈的詛咒設定，讓超自然元素有明確規則與畫面張力。", legacy:"讓強尼戴普拿下奧斯卡最佳男主角提名，重新帶動沉寂已久的海盜冒險類型片。"}},
+        {name:"奪寶奇兵", meta:"1981年｜史蒂芬史匹柏執導｜哈里遜福特主演", feature:"講考古學教授搶救法櫃的沙漠冒險，與加勒比海盜無關。"}
+      ]
+    },
+    {
+      title:"十一人的賭城之夜",
+      clue:"一位剛出獄的傳奇神偷，號召十位身懷絕技的夥伴，目標是同時洗劫拉斯維加斯三間賭場戒備最森嚴的地下金庫，理由竟是為了追回舊愛的心。",
+      hint:"提示：片名就是團隊的總人數，加上一個代表首領的英文姓氏。",
+      correct:2,
+      options:[
+        {name:"神偷大劫案", meta:"2001年｜大衛馬密執導｜金哈克曼主演", feature:"講準備金盆洗手的職業竊賊被迫攔截運金飛機的硬派劫案，風格更寫實冷冽。"},
+        {name:"偷天換日", meta:"2003年｜F.蓋瑞格雷執導｜馬克華伯格主演", feature:"講盜竊集團在威尼斯搶金遭背叛，利用駭客與迷你庫柏在洛杉磯展開復仇奪金的動作劫盜片。"},
+        {name:"瞞天過海", meta:"2001年｜史蒂芬索德柏執導｜喬治克隆尼、布萊德彼特主演", feature:"翻拍自1960年經典劫盜片，強調團隊分工的優雅計畫細節。",
+         bonus:{technique:"採用非線性剪輯，先展示計畫執行片段，再回頭補完關鍵細節，讓觀眾在結局才恍然大悟。", legacy:"復興沉寂多年的群戲劫盜片類型，帶出系列作品，影響後續無數劫盜片敘事結構。"}},
+        {name:"縱橫四海", meta:"1991年｜吳宇森執導｜周潤發、張國榮主演", feature:"講由黑幫養大的三名頂尖藝術大盜在法國偷畫遭遇伏擊與背叛的浪漫動作片。"},
+        {name:"瞞天過海：八面玲瓏", meta:"2018年｜蓋瑞羅斯執導｜珊卓布拉克主演", feature:"是本系列的女性版衍生作，七位女賊在Met Gala偷走天價鑽石項鍊。"}
+      ]
+    },
+    {
+      title:"畫室裡的女僕",
+      clue:"一名貧苦人家的女僕來到荷蘭畫家家中幫傭，她對光影色彩的敏銳直覺讓畫家著迷，最終她戴上女主人的珍珠耳環，成為畫布上流傳千古的回眸身影。",
+      hint:"提示：片名直接描述了畫中人臉上那件最引人注目的首飾。",
+      correct:2,
+      options:[
+        {name:"名畫的控訴", meta:"2015年｜賽門柯提斯執導｜海倫米蘭主演", feature:"講猶太難民跨國狀告奧地利政府討回被納粹奪走的克林姆名畫，是真人真事改編的法庭劇。"},
+        {name:"蒙娜麗莎的微笑", meta:"2003年｜麥克紐威爾執導｜茱莉亞蘿勃茲主演", feature:"講1950年代女性藝術史教授在保守女子學院教學的故事，主題是女性自主而非畫作創作。"},
+        {name:"戴珍珠耳環的少女", meta:"2003年｜彼得韋伯執導｜史嘉蕾喬韓森、柯林佛斯主演", feature:"虛構荷蘭畫家維梅爾名畫背後的創作故事，攝影美學刻意模仿原作用光方式。",
+         bonus:{technique:"透過極少的台詞、大量的凝視鏡頭堆疊曖昧情感，呼應維梅爾畫作安靜卻充滿張力的特質。", legacy:"成為藝術傳記式電影的代表作之一，讓更多觀眾重新關注荷蘭黃金時代繪畫。"}},
+        {name:"寂寞拍賣師", meta:"2013年｜朱塞佩托納多雷執導｜傑佛瑞洛許主演", feature:"講孤僻拍賣師落入一場為他量身打造的古董估價與愛情騙局，是懸疑愛情片。"},
+        {name:"達文西密碼", meta:"2006年｜朗霍華執導｜湯姆漢克斯主演", feature:"講符號學教授解開名畫中隱藏密碼的驚悚故事，與畫家女僕的曖昧無關。"}
+      ]
+    },
+    {
+      title:"彼岸花與遼代古墓",
+      clue:"金盆洗手多年的摸金校尉，為了尋找初戀情人生還的線索，重新踏入盜墓行當，深入危機四伏的遼代古墓，尋找傳說能讓死者復活的彼岸花。",
+      hint:"提示：片名是「尋找」某種「龍」形風水寶穴的「訣竅」。",
+      correct:3,
+      options:[
+        {name:"九層妖塔", meta:"2015年｜陸川執導｜陳坤主演", feature:"講探險隊在崑崙山驚醒史前巨獸與外星文明遺跡的故事，同樣改編自《鬼吹燈》原著世界觀。"},
+        {name:"盜墓筆記", meta:"2016年｜李仁港執導｜井柏然主演", feature:"講盜墓世家傳人憑青銅鑰匙深入沙漠尋找蛇母陵的故事，改編自另一部盜墓小說。"},
+        {name:"龍門飛甲", meta:"2011年｜徐克執導｜李連杰主演", feature:"講兩派人馬在龍門客棧等待沙塵暴吹出西夏黃金寶藏的武俠動作片。"},
+        {name:"尋龍訣", meta:"2015年｜烏爾善執導｜黃渤、舒淇、陳坤主演", feature:"改編自《鬼吹燈》，融合盜墓機關、風水知識與愛情懸念的中國奇幻冒險片。",
+         bonus:{technique:"大量運用中國傳統風水、堪輿與盜墓行話，建立獨特世界觀術語體系。", legacy:"帶動中國奇幻冒險類型片的工業化製作水準提升，讓《鬼吹燈》IP延伸出多部電影與劇集。"}},
+        {name:"古今大戰秦俑情", meta:"1989年｜程小東執導｜張藝謀主演", feature:"講被封印在秦始皇陵中的兵馬俑甦醒後跨越千年的愛情故事。"}
+      ]
+    },
+    {
+      title:"流落異鄉的獸首銅像",
+      clue:"一名國際神偷受雇尋找當年被劫掠海外的十二尊獸首銅像，在尋寶過程中良心逐漸甦醒，最終決定拚死守護這些流落異鄉的國寶。",
+      hint:"提示：片名就是那十二尊銅像所代表的十二種動物合稱。",
+      correct:2,
+      options:[
+        {name:"龍兄虎弟", meta:"1986年｜成龍自編自導自演", feature:"講尋寶獵人為救好友女友闖入邪教古堡奪取「上帝武裝」古董的動作喜劇。"},
+        {name:"飛鷹計劃", meta:"1991年｜成龍自編自導自演", feature:"講亞洲飛鷹前往撒哈拉沙漠尋找納粹德軍藏匿黃金的動作冒險片。"},
+        {name:"十二生肖", meta:"2012年｜成龍自編自導自演", feature:"以圓明園十二生肖獸首流失海外的真實歷史為背景，是成龍當年宣稱的封鏡動作大片。",
+         bonus:{technique:"用文物歸還的道德命題貫穿動作場面，讓打鬥戲承載民族情感與歷史反思。", legacy:"引發社會大眾對流失海外文物議題的關注，讓成龍動作電影製作規格達到生涯高峰之一。"}},
+        {name:"醉拳2", meta:"1994年｜劉家良執導｜成龍主演", feature:"講黃飛鴻阻止英國領事館走私中國國寶古董的武打護寶片。"},
+        {name:"尋龍訣", meta:"2015年｜烏爾善執導｜黃渤主演", feature:"講摸金校尉深入遼代古墓尋找彼岸花的奇幻冒險，與成龍的動作特技無關。"}
+      ]
+    },
+    {
+      title:"廁所裡挖出的翡翠",
+      clue:"一間瀕臨倒閉的工藝廠，在破舊廁所裡意外挖出一塊價值連城的翡翠。消息一出，國際大盜與本地三個笨賊全都盯上了這塊寶石，鬧出一場荒謬的調包大戰。",
+      hint:"提示：片名形容眾人為了這塊石頭而失去理智的瘋狂模樣。",
+      correct:2,
+      options:[
+        {name:"無雙", meta:"2018年｜莊文強執導｜周潤發、郭富城主演", feature:"講畫家加入偽鈔集團製作超級美鈔的犯罪懸疑片，敘事帶有驚天反轉。"},
+        {name:"偷搶拐騙", meta:"2000年｜蓋瑞奇執導｜傑森史塔森主演", feature:"講一顆巨型鑽石引發倫敦黑幫與吉普賽拳擊手荒誕爭奪戰的英式黑色喜劇。"},
+        {name:"瘋狂的石頭", meta:"2006年｜寧浩執導｜郭濤、黃渤主演", feature:"用低成本多線敘事的黑色幽默，讓兩批賊在同一塊翡翠上意外交鋒。",
+         bonus:{technique:"大量運用多線交錯剪輯與巧合式黑色幽默橋段，營造一步錯步步錯的荒謬喜劇節奏。", legacy:"以極低成本創造票房與口碑雙贏，開啟中國小成本黑色幽默犯罪喜劇風潮。"}},
+        {name:"瞞天過海：十二瞞徒", meta:"2004年｜史蒂芬索德柏執導｜喬治克隆尼主演", feature:"講歐遜團隊為了還債轉戰歐洲，與法國神偷競賽偷取法貝熱彩蛋的劫盜喜劇續集。"},
+        {name:"縱橫四海", meta:"1991年｜吳宇森執導｜周潤發主演", feature:"講三名由黑幫養大的藝術大盜在法國偷畫遭遇背叛的浪漫動作片。"}
+      ]
+    },
+    {
+      title:"末日中的三把鑰匙",
+      clue:"在末日般的未來，玩家們湧入一個巨大的虛擬實境世界，只為尋找已故創辦人留下的三把鑰匙，而破解謎題的關鍵，全都藏在創辦人鍾愛的1980年代流行文化彩蛋裡。",
+      hint:"提示：片名是對每一位挑戰者的召喚——「準備好，玩家一號」。",
+      correct:1,
+      options:[
+        {name:"駭客任務", meta:"1999年｜華卓斯基姐妹執導｜基努李維主演", feature:"講駭客發現現實世界是虛擬母體、覺醒對抗AI控制的科幻經典，同樣探討真實與虛幻的界線。"},
+        {name:"一級玩家", meta:"2018年｜史蒂芬史匹柏執導｜泰伊謝里丹主演", feature:"改編自同名小說，密集出現的1980年代流行文化彩蛋本身就是一場尋寶樂趣。",
+         bonus:{technique:"用虛擬實境闖關取代傳統實體尋寶場景，讓解謎舞台從古墓沙漠變成數位世界。", legacy:"帶動大眾對VR、元宇宙概念的想像與討論，展示大量視覺特效與版權角色整合的技術突破。"}},
+        {name:"創：光速戰記", meta:"2010年｜約瑟夫柯金斯基執導｜傑夫布里吉主演", feature:"講兒子潛入父親創建的數位網路世界尋找管理者權限圓盤的科幻續集。"},
+        {name:"銀翼殺手2049", meta:"2017年｜丹尼維勒納夫執導｜雷恩葛斯林主演", feature:"講複製人警探在末日賽博龐克世界追尋身世真相的科幻懸疑片，基調陰鬱寫實。"},
+        {name:"阿凡達", meta:"2009年｜詹姆斯柯麥隆執導｜山姆沃辛頓主演", feature:"講人類為了奪取潘朵拉星球稀有礦產與納美人爆發衝突的科幻史詩，與虛擬實境尋寶無關。"}
+      ]
+    },
+    {
+      title:"要被摧毀的寶物",
+      clue:"這是一場逆向的尋寶旅程——遠征隊要護送的不是要帶回家的寶物，而是一枚充滿腐化力量的古老指環，任務是跨越中土大陸，將它投入烈焰中徹底摧毀。",
+      hint:"提示：片名中那枚「指環」，正是整個系列故事的核心。",
+      correct:2,
+      options:[
+        {name:"哈利波特：神秘的魔法石", meta:"2001年｜克里斯哥倫布執導｜丹尼爾雷德克里夫主演", feature:"講孤兒少年發現自己是巫師、進入霍格華茲就讀的奇幻冒險，同年上映常被拿來比較。"},
+        {name:"納尼亞傳奇：獅子、女巫、魔衣櫥", meta:"2005年｜安德魯亞當森執導｜喬治亨利主演", feature:"講四個孩子透過魔衣櫥進入被冰封的奇幻國度納尼亞的兒童奇幻史詩。"},
+        {name:"魔戒首部曲：魔戒現身", meta:"2001年｜彼得傑克森執導｜伊利亞伍德主演", feature:"改編自托爾金小說，紐西蘭壯闊實景拍攝打造前所未有的奇幻史詩沉浸感。",
+         bonus:{technique:"用摧毀寶物而非奪取寶物的逆向任務設計，翻轉傳統尋寶敘事，強調犧牲與抉擇的主題深度。", legacy:"重新定義奇幻史詩電影的製作規格，紐西蘭更因此成為全球知名電影取景觀光勝地。"}},
+        {name:"波西傑克森：神火之賊", meta:"2010年｜克里斯哥倫布執導｜羅根勒曼主演", feature:"講海神之子被指控偷走宙斯閃電火、橫跨美國尋找神器的青少年奇幻冒險。"},
+        {name:"哈比人：意外旅程", meta:"2012年｜彼得傑克森執導｜馬丁費里曼主演", feature:"是魔戒的前傳三部曲首集，講哈比人比爾博加入矮人團隊奪回孤山寶藏的旅程。"}
+      ]
+    },
+    {
+      title:"潛入夢境的竊賊",
+      clue:"一支穿著訂製西裝的頂尖竊賊團隊，不偷實體財寶，而是潛入目標的夢境與潛意識中，執行一項將想法植入他人腦中的極度危險任務。",
+      hint:"提示：他們潛入的不是金庫，而是別人的夢境。",
+      correct:1,
+      options:[
+        {name:"駭客任務", meta:"1999年｜華卓斯基姐妹執導｜基努李維主演", feature:"講駭客發現現實世界是虛擬母體、覺醒對抗AI控制的科幻經典，同樣探討真實與虛幻的界線。"},
+        {name:"全面啟動", meta:"2010年｜克里斯多福諾蘭執導｜李奧納多狄卡皮歐主演", feature:"用多層夢境設計挑戰敘事結構，結局的旋轉陀螺成為影史最著名的開放式懸念之一。",
+         bonus:{technique:"用多層夢境的時間流速差異作為敘事機關，讓動作場面與心理懸疑合而為一。", legacy:"成為探討潛意識與敘事結構的當代經典，影響後續大量電影模仿其「夢中夢」敘事手法。"}},
+        {name:"神鬼駭客：史諾登", meta:"2016年｜奧利佛史東執導｜喬瑟夫高登李維主演", feature:"講情報員將美國國安局監控計畫機密卡外洩的真人真事改編驚悚片。"},
+        {name:"記憶裂痕", meta:"2003年｜克里斯多福諾蘭執導｜蓋皮爾斯主演", feature:"講失憶工程師靠紋身與拍立得線索追查真相的非線性敘事驚悚片，同樣出自諾蘭之手。"},
+        {name:"秘境探險", meta:"2022年｜盧本弗雷斯查特執導｜湯姆霍蘭德主演", feature:"講年輕酒保與尋寶獵人尋找麥哲倫遺失黃金寶藏的動作冒險片。"}
+      ]
+    },
+    {
+      title:"十字架鑰匙與失落的黃金",
+      clue:"一位在酒吧打工的年輕人自稱是傳奇探險家的後代，被一位經驗豐富的尋寶獵人相中，兩人一起解開古老十字架鑰匙的秘密，尋找五百年前失落的黃金寶藏。",
+      hint:"提示：他們要找的，正是探險家「麥哲倫」遺失的黃金寶藏。",
+      correct:0,
+      options:[
+        {name:"秘境探險", meta:"2022年｜盧本弗雷斯查特執導｜湯姆霍蘭德主演", feature:"改編自PlayStation暢銷電玩，年輕酒保與資深尋寶獵人聯手尋找麥哲倫遺失的黃金。",
+         bonus:{technique:"改編自玩家熟悉的電玩關卡設計，把跳躍解謎與槍戰動作場面直接搬上大銀幕。", legacy:"延續電玩改編電影的商業嘗試，證明知名遊戲IP仍具備吸引大銀幕觀眾的潛力。"}},
+        {name:"古墓奇兵", meta:"2001年｜西蒙魏斯特執導｜安潔莉娜裘莉主演", feature:"改編自另一款知名電玩，女考古學家在吳哥窟尋找操控時間的神器。"},
+        {name:"國家寶藏", meta:"2004年｜喬恩特托爾特執導｜尼可拉斯凱吉主演", feature:"講尋寶世家後代解開美國建國文件密碼的故事，場景聚焦美國本土。"},
+        {name:"奪寶奇兵", meta:"1981年｜史蒂芬史匹柏執導｜哈里遜福特主演", feature:"講考古學教授搶救法櫃的沙漠冒險，是啟發這類尋寶片的原型之作。"},
+        {name:"神鬼奇航：鬼盜船魔咒", meta:"2003年｜戈爾維賓斯基執導｜強尼戴普主演", feature:"講受詛咒海盜爭奪阿茲特克金幣的加勒比海冒險。"}
+      ]
+    }
+  ];
+
+  // ========================================================
+  // STATE
+  // ========================================================
+  let character = null;       // 'mengmeng' | 'mengba'
+  let playerName = '';
+  let TASKS = null;
+  let solved = [];
+  let wrongTried = [];        // per task: array of wrong option indices tried
+  let openOption = [];        // per task: which option index is expanded (-1 none)
+  let currentIndex = 0;
+
+  const keySvg = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="7" cy="12" r="4.2" stroke="#cda349" stroke-width="1.6"/>
+    <path d="M10.5 12H21M17 12V15M20 12V14.5" stroke="#cda349" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`;
+
+  // ---------------- CHARACTER SELECT ----------------
+  document.getElementById('pickMengmeng').addEventListener('click', ()=> tryStart('mengmeng'));
+  document.getElementById('pickMengba').addEventListener('click', ()=> tryStart('mengba'));
+
+  function tryStart(charId){
+    const nameInput = document.getElementById('playerNameInput');
+    const name = nameInput.value.trim();
+    const warn = document.getElementById('nameWarn');
+    if(!name){
+      warn.classList.remove('hidden');
+      nameInput.focus();
+      return;
+    }
+    warn.classList.add('hidden');
+    playerName = name;
+    startGame(charId);
+  }
+
+  function startGame(charId){
+    character = charId;
+    TASKS = charId === 'mengmeng' ? KIDS_TASKS : ADULT_TASKS;
+    solved = new Array(TASKS.length).fill(false);
+    wrongTried = TASKS.map(()=>[]);
+    openOption = new Array(TASKS.length).fill(-1);
+    currentIndex = 0;
+    certData = null;
+
+    document.getElementById('charSelectScreen').classList.add('hidden');
+    document.getElementById('gameWrap').classList.remove('hidden');
+
+    if(charId==='mengmeng'){
+      document.getElementById('whoAmI').textContent = playerName + '（萌萌模式）';
+      document.getElementById('heroAv').textContent = '🐾';
+      document.getElementById('heroWho').textContent = playerName + '的動畫電影考古隊';
+      document.getElementById('heroSub').textContent = '每道封印都藏著一部卡通或闔家電影的線索，五個選項都是真實動畫電影——點開任何一個都能看到詳細介紹，選對了就能拿到鑰匙！';
+    } else {
+      document.getElementById('whoAmI').textContent = playerName + '（萌爸模式）';
+      document.getElementById('heroAv').textContent = '🧭';
+      document.getElementById('heroWho').textContent = playerName + '的影史考古隊';
+      document.getElementById('heroSub').textContent = '每道封印都藏著一部影史經典的線索，五個選項都是真實存在的知名電影——點開任何一個都能看到詳細介紹，選對了就能拿到鑰匙！';
+    }
+
+    buildKeyrack();
+    buildNavigator();
+    renderTask();
+    updateProgress();
+  }
+
+  document.getElementById('switchChar').addEventListener('click', ()=>{
+    const ok = window.confirm('切換角色將會重置目前的解密進度，確定要切換嗎？');
+    if(!ok) return;
+    document.getElementById('gameWrap').classList.add('hidden');
+    document.getElementById('charSelectScreen').classList.remove('hidden');
+  });
+
+  // ---------------- KEY RACK ----------------
+  function buildKeyrack(){
+    const wrap = document.getElementById('keyrackSlots');
+    wrap.innerHTML = '';
+    for(let i=0;i<KEYS_NEEDED;i++){
+      const d = document.createElement('div');
+      d.className='key-slot';
+      d.id = 'slot-'+i;
+      d.innerHTML = keySvg;
+      wrap.appendChild(d);
+    }
+  }
+
+  // ---------------- NAVIGATOR ----------------
+  function buildNavigator(){
+    const nav = document.getElementById('navigator');
+    nav.innerHTML = '';
+    TASKS.forEach((t, idx)=>{
+      const d = document.createElement('div');
+      d.className='dot';
+      d.id = 'dot-'+idx;
+      d.textContent = idx+1;
+      d.addEventListener('click', ()=>{ currentIndex = idx; renderTask(); });
+      nav.appendChild(d);
+    });
+    refreshNavigator();
+  }
+  function refreshNavigator(){
+    TASKS.forEach((t, idx)=>{
+      const d = document.getElementById('dot-'+idx);
+      d.classList.toggle('current', idx===currentIndex);
+      d.classList.toggle('done', solved[idx]);
+    });
+  }
+
+  // ---------------- TASK RENDER ----------------
+  function renderTask(){
+    const idx = currentIndex;
+    const task = TASKS[idx];
+    const card = document.getElementById('taskCard');
+
+    let optionsHtml = '';
+    task.options.forEach((opt, optIdx)=>{
+      const isOpen = openOption[idx] === optIdx;
+      const isCorrectIdx = optIdx === task.correct;
+      const isSolved = solved[idx];
+      const wasWrongTried = wrongTried[idx].includes(optIdx);
+
+      let blockClass = 'opt-block';
+      if(isOpen) blockClass += ' open';
+      if(isSolved && isCorrectIdx) blockClass += ' correct-solved';
+      if(wasWrongTried) blockClass += ' wrong-tried';
+
+      let flag = '';
+      if(isSolved && isCorrectIdx) flag = '<span class="opt-flag f-correct">✔ 正解</span>';
+      else if(wasWrongTried) flag = '<span class="opt-flag f-wrong">✘</span>';
+
+      let bonusHtml = '';
+      if(isSolved && isCorrectIdx && opt.bonus){
+        bonusHtml = `
+          <div class="opt-bonus">
+            <div class="b-label">🔑 關鍵描述手法</div>
+            <div class="b-val">${opt.bonus.technique}</div>
+            <div class="b-label">🏛️ 影響後人的關鍵</div>
+            <div class="b-val">${opt.bonus.legacy}</div>
+          </div>`;
+      }
+
+      let confirmBtn = '';
+      if(!isSolved){
+        confirmBtn = `<button class="btn-confirm" data-confirm="${optIdx}">確定選它作為答案 →</button>`;
+      }
+
+      optionsHtml += `
+        <div class="${blockClass}" id="optblock-${optIdx}">
+          <button class="opt-header" data-toggle="${optIdx}">
+            <span class="opt-tag">${optTags[optIdx]}</span>
+            <span class="opt-name">${opt.name}</span>
+            ${flag}
+            <span class="opt-chevron">▾</span>
+          </button>
+          <div class="opt-detail">
+            <div class="opt-detail-inner">
+              <div class="opt-meta">${opt.meta}</div>
+              <div class="opt-feature">${opt.feature}</div>
+              ${bonusHtml}
+              ${confirmBtn}
+            </div>
+          </div>
+        </div>`;
+    });
+
+    card.innerHTML = `
+      <div class="task-eyebrow"><span>封印 ${numerals[idx]}</span><span>第 ${idx+1} / ${TASKS.length} 題</span></div>
+      <h3>${task.title}</h3>
+      <div class="clue">${task.clue}</div>
+      <div class="task-hint-row"><button class="btn-hint" id="btnHint">提示</button></div>
+      <div class="hint-text hidden" id="hintText">${task.hint}</div>
+      <div class="options-list">${optionsHtml}</div>
+      <div class="feedback" id="feedback"></div>
+    `;
+
+    // bind events
+    card.querySelectorAll('[data-toggle]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const optIdx = parseInt(btn.getAttribute('data-toggle'),10);
+        openOption[idx] = (openOption[idx]===optIdx) ? -1 : optIdx;
+        renderTask();
+      });
+    });
+    card.querySelectorAll('[data-confirm]').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        const optIdx = parseInt(btn.getAttribute('data-confirm'),10);
+        submitAnswer(idx, optIdx);
+      });
+    });
+    document.getElementById('btnHint').addEventListener('click', ()=>{
+      document.getElementById('hintText').classList.remove('hidden');
+    });
+
+    document.getElementById('prevBtn').disabled = (idx===0);
+    document.getElementById('nextBtn').disabled = (idx===TASKS.length-1);
+
+    refreshNavigator();
+  }
+
+  function submitAnswer(idx, optIdx){
+    const task = TASKS[idx];
+    const feedback = document.getElementById('feedback');
+    if(optIdx === task.correct){
+      feedback.textContent = '✔ 解密成功！獲得一把鑰匙——正是《' + task.options[task.correct].name + '》';
+      feedback.className='feedback ok';
+      openOption[idx] = optIdx;
+      if(!solved[idx]) markSolved(idx);
+      renderTask();
+    } else {
+      if(!wrongTried[idx].includes(optIdx)) wrongTried[idx].push(optIdx);
+      feedback.textContent = '✘ 此答案未能開啟封印，再想想看？';
+      feedback.className='feedback bad';
+      const card = document.getElementById('taskCard');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      renderTask();
+    }
+  }
+
+  // ---------------- PREV/NEXT ----------------
+  document.getElementById('prevBtn').addEventListener('click', ()=>{
+    if(currentIndex>0){ currentIndex--; renderTask(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', ()=>{
+    if(currentIndex<TASKS.length-1){ currentIndex++; renderTask(); }
+  });
+
+  // ---------------- PROGRESS ----------------
+  function markSolved(idx){
+    solved[idx] = true;
+    updateProgress();
+  }
+
+  function updateProgress(){
+    const solvedCount = solved.filter(Boolean).length;
+    const keyCount = Math.min(solvedCount, KEYS_NEEDED);
+
+    document.getElementById('keyCount').textContent = keyCount;
+    document.getElementById('barFill').style.width = (solvedCount/TASKS.length*100) + '%';
+    document.getElementById('progressText').textContent =
+      (solvedCount===TASKS.length ? '全卷通關！' : '已解開 ' + solvedCount + ' 道封印') +
+      ' · ' + solvedCount + ' / ' + TASKS.length + ' 已解密';
+
+    for(let i=0;i<KEYS_NEEDED;i++){
+      const slot = document.getElementById('slot-'+i);
+      if(slot) slot.classList.toggle('filled', i < keyCount);
+    }
+
+    const btn = document.getElementById('btnOpenVault');
+    if(keyCount >= KEYS_NEEDED){
+      btn.classList.add('ready');
+      btn.textContent = '開啟秘寶 →';
+    } else {
+      btn.classList.remove('ready');
+    }
+  }
+
+  // ---------------- VAULT / CERT ----------------
+  document.getElementById('btnOpenVault').addEventListener('click', ()=>{
+    const keyCount = Math.min(solved.filter(Boolean).length, KEYS_NEEDED);
+    if(keyCount < KEYS_NEEDED) return;
+    openCert();
+  });
+
+  const certOverlay = document.getElementById('certOverlay');
+  document.getElementById('closeCert').addEventListener('click', ()=> certOverlay.classList.remove('show'));
+  certOverlay.addEventListener('click', (e)=>{ if(e.target===certOverlay) certOverlay.classList.remove('show'); });
+
+  let certData = null; // cached so id/date stay stable while modal is open in this session
+
+  function generateCertId(){
+    const now = new Date();
+    const yymm = String(now.getFullYear()).slice(2) + String(now.getMonth()+1).padStart(2,'0');
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+    let rand = '';
+    for(let i=0;i<7;i++) rand += chars[Math.floor(Math.random()*chars.length)];
+    return 'KT-' + yymm + '-' + rand;
+  }
+
+  function openCert(){
+    const solvedTitles = TASKS.filter((t,i)=>solved[i]).map(t=>t.options[t.correct].name);
+    const chips = document.getElementById('certChips');
+    chips.innerHTML = solvedTitles.map(t=>`<span>${t}</span>`).join('');
+    const solvedCount = solved.filter(Boolean).length;
+    const modeLabel = character==='mengmeng' ? '親子動畫場' : '影史大人場';
+    document.getElementById('certMsg').textContent =
+      solvedCount === TASKS.length
+      ? playerName + '不僅集滿七把鑰匙，更識破了全部十五道光影封印——朕特此賜封「光影考古大宗師」之名。'
+      : playerName + '憑著七把鑰匙，成功開啟塵封的光影寶藏。密室之中，正是這些跨越時代的經典之作。';
+
+    if(!certData){
+      const now = new Date();
+      certData = {
+        certName: '電影考古解密認證｜' + modeLabel,
+        who: playerName,
+        year: now.getFullYear(),
+        month: now.getMonth()+1,
+        dateText: now.getFullYear() + '年' + (now.getMonth()+1) + '月',
+        certId: generateCertId(),
+        titles: solvedTitles,
+        solvedCount: solvedCount,
+        total: TASKS.length
+      };
+    } else {
+      certData.titles = solvedTitles;
+      certData.solvedCount = solvedCount;
+    }
+
+    document.getElementById('certRecipientText').textContent = certData.who;
+    document.getElementById('certNameText').textContent = certData.certName;
+    document.getElementById('certDateText').textContent = certData.dateText;
+    document.getElementById('certIdText').textContent = certData.certId;
+
+    const linkedinUrl = buildLinkedInUrl(certData);
+    document.getElementById('btnLinkedIn').href = linkedinUrl;
+
+    certOverlay.classList.add('show');
+  }
+
+  function buildLinkedInUrl(data){
+    const certUrl = (location.protocol.indexOf('http') === 0) ? location.href : 'https://kingtseng.com';
+    const params = new URLSearchParams({
+      startTask: 'CERTIFICATION_NAME',
+      name: data.certName,
+      organizationName: 'THE KING TSENG',
+      issueYear: String(data.year),
+      issueMonth: String(data.month),
+      certUrl: certUrl,
+      certId: data.certId
+    });
+    return 'https://www.linkedin.com/profile/add?' + params.toString();
+  }
+
+  document.getElementById('btnDownloadCert').addEventListener('click', ()=>{
+    if(!certData) return;
+    drawCertificate(certData);
+    const canvas = document.getElementById('certCanvas');
+    const link = document.createElement('a');
+    link.download = '電影考古解密認證_' + certData.certId + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  // Wrap chip labels into rows given a max content width, WITHOUT drawing —
+  // used first to measure exactly how tall the certificate needs to be.
+  function layoutChips(ctx, titles, maxWidth, gap){
+    const rows = [[]];
+    let x = 0;
+    titles.forEach(t=>{
+      const label = '《' + t + '》';
+      const tw = ctx.measureText(label).width + 24;
+      if(x + tw > maxWidth && x > 0){
+        rows.push([]);
+        x = 0;
+      }
+      rows[rows.length-1].push({label, tw});
+      x += tw + gap;
+    });
+    return rows;
+  }
+
+  function drawCertificate(data){
+    const canvas = document.getElementById('certCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 1200;
+    const marginX = 100;
+    const maxWidth = W - marginX*2;
+    const chipGap = 10;
+    const chipLineHeight = 40;
+
+    // ---- Pass 1: measure how many rows the movie chips need, BEFORE sizing the canvas ----
+    canvas.width = W;
+    canvas.height = 100; // temporary, just so we have a context to measure with
+    ctx.font = '15px "Noto Sans TC", sans-serif';
+    const titles = data.titles;
+    const chipRows = layoutChips(ctx, titles, maxWidth, chipGap);
+
+    const topBlockHeight = 500;              // seal + title + recipient lines
+    const grandmasterLine = (data.solvedCount === data.total) ? 38 : 0;
+    const chipsHeight = chipRows.length * chipLineHeight + 20;
+    const footerHeight = 130;
+    const H = topBlockHeight + grandmasterLine + chipsHeight + footerHeight;
+
+    // ---- Pass 2: actually draw, now that canvas is the right height ----
+    canvas.width = W;
+    canvas.height = H;
+
+    // background
+    const grad = ctx.createLinearGradient(0,0,W,H);
+    grad.addColorStop(0,'#f3e8cd');
+    grad.addColorStop(1,'#e4d3a9');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,W,H);
+
+    // outer gold border
+    ctx.strokeStyle = '#cda349';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(20,20,W-40,H-40);
+    ctx.strokeStyle = '#8a7031';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(38,38,W-76,H-76);
+
+    // seal circle
+    ctx.beginPath();
+    ctx.arc(W/2, 150, 55, 0, Math.PI*2);
+    ctx.strokeStyle = '#9c2b26';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.fillStyle = '#9c2b26';
+    ctx.font = '52px "Ma Shan Zheng", cursive';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('璽', W/2, 155);
+
+    // title
+    ctx.fillStyle = '#241a10';
+    ctx.font = '900 46px "Noto Serif TC", serif';
+    ctx.fillText('電影考古解密認證', W/2, 260);
+
+    ctx.fillStyle = '#6e1a17';
+    ctx.font = '700 20px "Noto Sans TC", sans-serif';
+    ctx.fillText('THE KING TSENG · 朕之尋寶迷城通關證書', W/2, 300);
+
+    // divider
+    ctx.strokeStyle = '#8a7031';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(160, 335);
+    ctx.lineTo(W-160, 335);
+    ctx.stroke();
+
+    // recipient name (large, prominent)
+    ctx.fillStyle = '#9c2b26';
+    ctx.font = '700 34px "Noto Serif TC", serif';
+    ctx.fillText(data.who, W/2, 385);
+
+    ctx.fillStyle = '#241a10';
+    ctx.font = '600 20px "Noto Sans TC", sans-serif';
+    ctx.fillText('已成功集滿七把鑰匙，開啟「電影考古解密」秘寶密室', W/2, 425);
+
+    let afterY = 460;
+    if(data.solvedCount === data.total){
+      ctx.fillStyle = '#9c2b26';
+      ctx.font = '700 20px "Noto Sans TC", sans-serif';
+      ctx.fillText('並識破全部 ' + data.total + ' 道光影封印，榮獲「光影考古大宗師」之名', W/2, afterY);
+      afterY += grandmasterLine;
+    }
+
+    // movie chips (drawn from the pre-computed rows so nothing overflows)
+    ctx.font = '15px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    let y = afterY + 40;
+    chipRows.forEach(row=>{
+      let x = marginX;
+      const rowWidth = row.reduce((s,c)=> s + c.tw + chipGap, -chipGap);
+      x = marginX + Math.max(0, (maxWidth - rowWidth)/2); // center each row
+      row.forEach(chip=>{
+        ctx.fillStyle = 'rgba(156,43,38,0.08)';
+        ctx.strokeStyle = '#6e1a17';
+        ctx.lineWidth = 1;
+        roundRect(ctx, x, y-20, chip.tw, 26, 13);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#6e1a17';
+        ctx.fillText(chip.label, x+12, y-6);
+        x += chip.tw + chipGap;
+      });
+      y += chipLineHeight;
+    });
+
+    // footer meta
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#241a10';
+    ctx.font = '600 16px "Noto Sans TC", sans-serif';
+    ctx.fillText('頒發日期：' + data.dateText + '　　證照編號：' + data.certId, W/2, H-72);
+    ctx.fillStyle = '#8a7031';
+    ctx.font = '13px "Noto Sans TC", sans-serif';
+    ctx.fillText('THE KING TSENG · 電影考古解密特輯', W/2, H-42);
+  }
+
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+})();
+</script>
+</body>
+</html>
